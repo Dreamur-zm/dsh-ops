@@ -1,3 +1,4 @@
+import { TOOL_CSS } from '../tool/styles.js'
 /**
  * The plugin pages' own chrome, drawn only with host theme tokens.
  *
@@ -10,7 +11,7 @@
  * compiled text and publishes it as the module's `meta().stylesheets`, so the
  * Host's renderer owns installation and removal.
  */
-export const SETTINGS_CSS = `
+const SETTINGS_ONLY_CSS = `
 .ops-reminder { margin:auto; width:min(400px,90vw); padding:22px; border:1px solid var(--dsw-alias-border-l3); border-radius:var(--dsw-radius-md); background:var(--dsw-alias-bg-layer-3); color:var(--dsw-alias-label-primary); font:inherit; font-size:14px; line-height:1.6; white-space:normal; text-align:start; }
 .ops-reminder::backdrop { background:color-mix(in srgb, black 35%, transparent); }
 .ops-settings[aria-busy] { display:grid; gap:12px; min-width:0; overflow-wrap:anywhere; }
@@ -115,3 +116,6 @@ export const SETTINGS_CSS = `
 .ops-result p { margin:0; }
 @media(max-width:440px) { .ops-facts > div { grid-template-columns:1fr; gap:2px; } }
 `
+
+/** Settings page chrome plus the tool-card styles shipped in the same module record. */
+export const SETTINGS_CSS = SETTINGS_ONLY_CSS + TOOL_CSS

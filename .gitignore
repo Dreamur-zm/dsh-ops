@@ -58,3 +58,7 @@ tools-trial-report.md
 # Local task reports
 /TASK-*
 /docs/TASK-*
+
+# Local tool-card demo fixtures and packed package tarballs
+.ops-card-demo/
+/dsh-ops-*.tgz

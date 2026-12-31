@@ -12,6 +12,8 @@ import { WizardCard } from './wizard.js'
 import type { PluginInstaller } from './detail.js'
 import type { SettingsProps } from './forms.js'
 import { ROW_ID } from './row-schema.js'
+import { applyToolViews, type ToolViewClientContext } from '../tool/index.js'
+import { en as toolEn, zh as toolZh } from '../tool/locales.js'
 
 /** The slice of the host's remote gateway this half needs. */
 interface RemoteHost {
@@ -41,7 +43,9 @@ const PLUGIN_LIST = 'pluginManager/listPlugins'
 export const name = 'dsh-ops-settings'
 export const inject = ['slots', 'locale', 'remote']
 export async function apply(ctx: Context): Promise<void> {
-  ctx.effect(() => ctx.locale.register('dshOps', { en, zh }), 'dsh-ops: settings dictionaries')
+  ctx.effect(() => ctx.locale.register('dshOps', { en: { ...en, ...toolEn }, zh: { ...zh, ...toolZh } }), 'dsh-ops: settings and tool card dictionaries')
+  // Keyed tool cards for every ops_* wire name share this browser entry with the settings half.
+  applyToolViews(ctx as unknown as ToolViewClientContext)
   // Reach the remote through the service object, not through `ctx.remote.*`: the
   // dotted property is traced and only readable from a context that injects that
   // service, which a render callback is not.
